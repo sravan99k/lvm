@@ -1,7 +1,26 @@
-import { useRef, useMemo } from 'react';
+import { useRef, useMemo, useState, useEffect } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { Float, Instance, Instances, Environment, Sphere } from '@react-three/drei';
 import * as THREE from 'three';
+
+// Hook to detect mobile devices
+const useIsMobile = () => {
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const checkMobile = () => {
+      const mobileWidth = window.innerWidth < 768;
+      const hasTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+      setIsMobile(mobileWidth || hasTouch);
+    };
+
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
+
+  return isMobile;
+};
 
 // --- Animated Equalizer Bars ---
 function EqualizerBars({ count = 20, width = 10 }) {
@@ -162,6 +181,13 @@ function Scene() {
 }
 
 export function MusicBackground() {
+  const isMobile = useIsMobile();
+
+  // Don't render Three.js on mobile - too performance intensive
+  if (isMobile) {
+    return null;
+  }
+
   return (
     <div className="absolute inset-0 -z-10 pointer-events-none">
       <Canvas
