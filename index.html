@@ -60,6 +60,7 @@
 
   <!-- Mobile Optimization -->
   <meta name="theme-color" content="#7c3aed" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Lyric Video Makers" />
@@ -76,6 +77,18 @@
     rel="stylesheet">
 
   <!-- Structured Data will be added dynamically via component -->
+
+  <!-- Suppress harmless YouTube iframe postMessage errors -->
+  <script>
+    // Suppress YouTube postMessage errors (these are harmless and expected)
+    const originalError = console.error;
+    console.error = function (...args) {
+      if (args[0] && typeof args[0] === 'string' && args[0].includes('postMessage')) {
+        return; // Suppress postMessage errors
+      }
+      originalError.apply(console, args);
+    };
+  </script>
 </head>
 
 <body>
