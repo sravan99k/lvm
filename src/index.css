@@ -1,0 +1,304 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 4%;
+    --foreground: 0 0% 95%;
+
+    --card: 0 0% 7%;
+    --card-foreground: 0 0% 95%;
+
+    --popover: 0 0% 7%;
+    --popover-foreground: 0 0% 95%;
+
+    --primary: 270 85% 65%;
+    --primary-foreground: 0 0% 98%;
+
+    --secondary: 0 0% 12%;
+    --secondary-foreground: 0 0% 95%;
+
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 55%;
+
+    --accent: 270 85% 65%;
+    --accent-foreground: 0 0% 98%;
+
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 0 0% 15%;
+    --input: 0 0% 15%;
+    --ring: 270 85% 65%;
+
+    --radius: 0.5rem;
+
+    /* Custom design tokens */
+    --violet: 270 85% 65%;
+    --violet-glow: 270 85% 65%;
+    --charcoal: 0 0% 4%;
+    --charcoal-light: 0 0% 7%;
+    --charcoal-lighter: 0 0% 12%;
+    --off-white: 0 0% 95%;
+    --gray-muted: 0 0% 55%;
+
+    /* Typography */
+    --font-display: 'Outfit', sans-serif;
+    --font-body: 'Plus Jakarta Sans', sans-serif;
+
+    /* Animations */
+    --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .dark {
+    --background: 0 0% 4%;
+    --foreground: 0 0% 95%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-size: 80%;
+    /* 80% Zoom Look as requested */
+    overflow-x: hidden;
+    width: 100%;
+    /* Improve mobile scroll performance */
+    -webkit-overflow-scrolling: touch;
+    scroll-padding-top: 0;
+  }
+
+  /* Disable smooth scrolling on mobile for better performance */
+  @media (max-width: 768px) {
+    html {
+      scroll-behavior: auto;
+      /* Force hardware acceleration */
+      transform: translateZ(0);
+      -webkit-transform: translateZ(0);
+      /* Reduce repaints */
+      will-change: transform;
+      /* Prevent layout shifts */
+      overflow-x: hidden;
+      /* Optimize rendering */
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    
+    body {
+      /* Prevent momentum scrolling bounce */
+      overscroll-behavior: none;
+      /* Force GPU acceleration */
+      transform: translateZ(0);
+      -webkit-transform: translateZ(0);
+      /* Optimize touch scrolling */
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-y;
+      /* Prevent layout thrashing */
+      contain: layout style paint;
+      /* Optimize rendering */
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      /* Reduce paint complexity */
+      will-change: transform;
+    }
+
+    /* Optimize all positioned elements on mobile */
+    * {
+      -webkit-tap-highlight-color: transparent;
+      -webkit-touch-callout: none;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
+    /* Allow text selection for inputs */
+    input, textarea, [contenteditable] {
+      -webkit-user-select: text;
+      user-select: text;
+    }
+
+    /* Optimize images on mobile */
+    img {
+      transform: translateZ(0);
+      -webkit-transform: translateZ(0);
+      will-change: transform;
+    }
+
+    /* Optimize video elements */
+    video {
+      transform: translateZ(0);
+      -webkit-transform: translateZ(0);
+      will-change: transform;
+    }
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+    /* Improve mobile scroll performance */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    /* Prevent momentum scrolling issues */
+    overscroll-behavior: contain;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-display font-bold tracking-tight;
+  }
+}
+
+@layer components {
+  .text-glow {
+    text-shadow: 0 0 40px hsl(var(--violet) / 0.4);
+  }
+
+  .box-glow {
+    box-shadow: 0 0 60px -10px hsl(var(--violet) / 0.3);
+  }
+
+  .box-glow-sm {
+    box-shadow: 0 0 30px -5px hsl(var(--violet) / 0.2);
+  }
+
+  .video-thumbnail {
+    @apply relative overflow-hidden;
+  }
+
+  .video-thumbnail::before {
+    content: '';
+    @apply absolute inset-0 bg-primary/10 opacity-0 transition-opacity duration-300;
+  }
+
+  .video-thumbnail:hover::before {
+    @apply opacity-100;
+  }
+
+  .card-hover {
+    @apply transition-all duration-500;
+  }
+
+  .card-hover:hover {
+    @apply -translate-y-2;
+    box-shadow: 0 20px 60px -15px hsl(var(--violet) / 0.25);
+  }
+
+  .underline-animation {
+    @apply relative;
+  }
+
+  .underline-animation::after {
+    content: '';
+    @apply absolute left-0 bottom-0 w-0 h-[2px] bg-primary transition-all duration-300;
+  }
+
+  .underline-animation:hover::after,
+  .underline-animation.active::after {
+    @apply w-full;
+  }
+
+  .section-padding {
+    @apply py-4 md:py-6 px-12 md:px-24;
+  }
+
+  .container-custom {
+    @apply max-w-7xl mx-auto;
+  }
+}
+
+@layer utilities {
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-float-delayed {
+    animation: float 6s ease-in-out 2s infinite;
+  }
+
+  .animate-pulse-slow {
+    animation: pulse-slow 4s ease-in-out infinite;
+  }
+
+  .animate-fade-up {
+    animation: fade-up 0.8s ease-out forwards;
+  }
+
+  .animate-fade-up-delayed {
+    animation: fade-up 0.8s ease-out 0.2s forwards;
+    opacity: 0;
+  }
+
+  .animate-scale-in {
+    animation: scale-in 0.6s ease-out forwards;
+  }
+
+  @keyframes float {
+
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+
+    50% {
+      transform: translateY(-20px);
+    }
+  }
+
+  @keyframes pulse-slow {
+
+    0%,
+    100% {
+      opacity: 0.4;
+    }
+
+    50% {
+      opacity: 0.8;
+    }
+  }
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes scale-in {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes gradient {
+    0% {
+      background-position: 0% 50%;
+    }
+
+    50% {
+      background-position: 100% 50%;
+    }
+
+    100% {
+      background-position: 0% 50%;
+    }
+  }
+}
