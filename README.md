@@ -150,7 +150,7 @@ The site includes:
 ## 📧 Contact
 
 - Email: [Lyricvideo.submissions@gmail.com](mailto:Lyricvideo.submissions@gmail.com)
-- Website: [https://lyricvideomakers.com](https://lyricvideomakers.com)
+- Website: [https://lyricvideomakers.com](https://lvm.vercel.app/)
 
 ## 📊 Performance & SEO
 
