@@ -129,23 +129,24 @@ export const PricingSection = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
-              className="h-full"
+              className="h-full relative"
             >
+              {/* Popular Badge */}
+              {plan.popular && (
+                <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 z-20">
+                  <span className="bg-primary text-primary-foreground text-[11px] font-bold px-3.5 py-1 rounded-full shadow-lg flex items-center gap-1 tracking-wide whitespace-nowrap">
+                    <Star size={11} fill="currentColor" /> POPULAR
+                  </span>
+                </div>
+              )}
+
               <SpotlightCard
                 className={`h-full p-6 md:p-8 group ${plan.popular ? 'border-primary/50 shadow-2xl shadow-primary/10 z-10' : 'hover:border-primary/30'}`}
                 spotlightColor={plan.popular ? "rgba(124, 58, 237, 0.25)" : "rgba(255, 255, 255, 0.1)"}
               >
-                {/* Popular Badge */}
+                {/* Popular Top Glow Line */}
                 {plan.popular && (
-                  <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-transparent via-primary to-transparent" />
-                )}
-
-                {plan.popular && (
-                  <div className="absolute top-4 right-4 z-20">
-                    <span className="bg-primary text-primary-foreground text-[10px] font-bold px-2.5 py-1 rounded-full shadow-lg flex items-center gap-1 tracking-wide">
-                      <Star size={10} fill="currentColor" /> POPULAR
-                    </span>
-                  </div>
+                  <div className="absolute -top-6 md:-top-8 -inset-x-6 md:-inset-x-8 h-1 bg-gradient-to-r from-transparent via-primary to-transparent" />
                 )}
 
                 {/* Header */}
