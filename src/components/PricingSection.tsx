@@ -88,7 +88,7 @@ const SpotlightCard = ({ children, className = "", spotlightColor = "rgba(124, 5
           background: `radial-gradient(600px circle at ${position.x}px ${position.y}px, ${spotlightColor}, transparent 40%)`,
         }}
       />
-      <div className="relative h-full">{children}</div>
+      <div className="relative h-full flex flex-col">{children}</div>
     </div>
   );
 };
@@ -132,7 +132,7 @@ export const PricingSection = () => {
               className="h-full"
             >
               <SpotlightCard
-                className={`h-full flex flex-col p-6 md:p-8 group ${plan.popular ? 'pt-12 border-primary/50 shadow-2xl shadow-primary/10 scale-105 z-10' : 'hover:border-primary/30'}`}
+                className={`h-full p-6 md:p-8 group ${plan.popular ? 'border-primary/50 shadow-2xl shadow-primary/10 z-10' : 'hover:border-primary/30'}`}
                 spotlightColor={plan.popular ? "rgba(124, 58, 237, 0.25)" : "rgba(255, 255, 255, 0.1)"}
               >
                 {/* Popular Badge */}
@@ -141,9 +141,9 @@ export const PricingSection = () => {
                 )}
 
                 {plan.popular && (
-                  <div className="absolute -top-3 left-1/2 -translate-x-1/2 z-20">
-                    <span className="bg-primary text-primary-foreground text-xs font-bold px-3 py-1 rounded-full shadow-lg flex items-center gap-1">
-                      <Star size={12} fill="currentColor" /> POPULAR
+                  <div className="absolute top-4 right-4 z-20">
+                    <span className="bg-primary text-primary-foreground text-[10px] font-bold px-2.5 py-1 rounded-full shadow-lg flex items-center gap-1 tracking-wide">
+                      <Star size={10} fill="currentColor" /> POPULAR
                     </span>
                   </div>
                 )}
