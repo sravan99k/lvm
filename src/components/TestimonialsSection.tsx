@@ -27,12 +27,7 @@ const testimonials = [
     client: 'Satisfied Artist',
     platform: 'Instagram DM',
   },
-  {
-    id: 5,
-    image: '/testimonial-5.png',
-    client: 'Repeat Customer',
-    platform: 'Instagram DM',
-  },
+  
 ];
 
 const TiltCard = ({ children, className }: { children: React.ReactNode, className?: string }) => {

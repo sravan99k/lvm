@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { Play, ChevronLeft, ChevronRight } from 'lucide-react';
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useIsMobile } from './ThreeBackground';
 
 // Use verified working YouTube video IDs with guaranteed thumbnails
@@ -45,7 +45,42 @@ const featuredVideos = [
 export const WorkSection = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [playingVideoId, setPlayingVideoId] = useState<string | null>(null);
+  const [hasUserInteracted, setHasUserInteracted] = useState(false);
+  const [autoplayEnabled, setAutoplayEnabled] = useState(false);
+  const iframeRefs = useRef<{ [key: string]: HTMLIFrameElement | null }>({});
   const isMobile = useIsMobile();
+
+  // Track user interaction to enable autoplay
+  useEffect(() => {
+    const handleUserInteraction = () => {
+      setHasUserInteracted(true);
+      setAutoplayEnabled(true);
+      // Remove listener after first interaction
+      document.removeEventListener('click', handleUserInteraction);
+      document.removeEventListener('keydown', handleUserInteraction);
+      document.removeEventListener('touchstart', handleUserInteraction);
+    };
+
+    document.addEventListener('click', handleUserInteraction);
+    document.addEventListener('keydown', handleUserInteraction);
+    document.addEventListener('touchstart', handleUserInteraction);
+
+    return () => {
+      document.removeEventListener('click', handleUserInteraction);
+      document.removeEventListener('keydown', handleUserInteraction);
+      document.removeEventListener('touchstart', handleUserInteraction);
+    };
+  }, []);
+
+  // Auto-play the current video when it changes or on initial load (after user interaction)
+  useEffect(() => {
+    if (autoplayEnabled) {
+      const currentVideo = featuredVideos[currentIndex];
+      if (currentVideo) {
+        setPlayingVideoId(currentVideo.videoId);
+      }
+    }
+  }, [currentIndex, autoplayEnabled]);
 
   // Handle video end and play next video
   const handleVideoEnd = () => {
@@ -192,12 +227,67 @@ export const WorkSection = () => {
                   {playingVideoId === video.videoId ? (
                     <div className="w-full h-full relative">
                       <iframe
-                        src={`https://www.youtube-nocookie.com/embed/${video.videoId}?controls=1&rel=0&modestbranding=1&start=${video.startTime || 0}`}
+                        ref={(el) => { iframeRefs.current[video.videoId] = el; }}
+                        src={`https://www.youtube-nocookie.com/embed/${video.videoId}?controls=1&rel=0&modestbranding=1&start=${video.startTime || 0}&autoplay=${autoplayEnabled ? '1' : '0'}&mute=1&enablejsapi=1`}
                         className="w-full h-full absolute inset-0"
                         title={video.title}
                         frameBorder="0"
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                         allowFullScreen
+                        onLoad={(e) => {
+                          const iframe = e.currentTarget;
+                          
+                          // Set up YouTube iframe API for better control
+                          const setupYouTubeAPI = () => {
+                            try {
+                              // Post message to YouTube iframe to enable API
+                              iframe.contentWindow?.postMessage(
+                                JSON.stringify({
+                                  event: 'listening',
+                                  id: video.videoId
+                                }),
+                                'https://www.youtube.com'
+                              );
+
+                              // Listen for messages from YouTube
+                              const messageHandler = (event: MessageEvent) => {
+                                if (event.origin === 'https://www.youtube.com') {
+                                  try {
+                                    const data = JSON.parse(event.data);
+                                    
+                                    // Handle video end event
+                                    if (data.event === 'onStateChange' && data.info === 0) {
+                                      handleVideoEnd();
+                                    }
+                                  } catch (e) {
+                                    // Ignore parsing errors
+                                  }
+                                }
+                              };
+
+                              window.addEventListener('message', messageHandler);
+
+                              // Cleanup
+                              return () => {
+                                window.removeEventListener('message', messageHandler);
+                              };
+                            } catch (error) {
+                              console.log('YouTube API setup failed, using fallback');
+                            }
+                          };
+
+                          const cleanup = setupYouTubeAPI();
+
+                          // Fallback: Auto-advance after typical video duration
+                          const fallbackTimer = setTimeout(() => {
+                            handleVideoEnd();
+                          }, 180000); // 3 minutes
+
+                          return () => {
+                            cleanup?.();
+                            clearTimeout(fallbackTimer);
+                          };
+                        }}
                       />
                     </div>
                   ) : (
@@ -241,7 +331,9 @@ export const WorkSection = () => {
                       {/* Video Title */}
                       <div className="absolute bottom-4 left-4 right-4 text-center">
                         <h3 className="text-white font-bold text-lg line-clamp-2 mb-2">{video.title}</h3>
-                        <p className="text-white/80 text-sm">Click to play</p>
+                        <p className="text-white/80 text-sm">
+                          {!autoplayEnabled ? "Click anywhere to enable autoplay" : "Click to play"}
+                        </p>
                       </div>
                     </div>
                   )}

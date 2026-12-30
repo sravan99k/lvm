@@ -222,7 +222,7 @@ export const ContactSection = () => {
               </div>
               <div>
                 <h4 className="font-bold text-white mb-1">DM us on Instagram</h4>
-                <p className="text-sm text-muted-foreground group-hover:text-white transition-colors">@lyricvideomakers</p>
+                <p className="text-sm text-muted-foreground group-hover:text-white transition-colors">@lyricvideomakers_</p>
                 <span className="text-xs text-pink-500 mt-2 flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
                   Visit Profile &rarr;
                 </span>
