@@ -3,46 +3,52 @@ import { Check, Star } from 'lucide-react';
 
 const pricingPlans = [
   {
-    name: 'Basic Video',
+    name: 'Short Clip',
     price: '$40',
-    description: 'Perfect if you\'re just starting to publish your music videos in friendly budget',
+    description: "A 15-30 second video of your song's catchiest part.",
     features: [
-      '1080p Video',
-      'High quality rendered video',
-      'Basic Text Animations',
-      '1/2 fixed animations',
-      'Stock backgrounds',
-      'Can be chosen by you',
+      '4K vertical video',
+      'For Reels, TikTok and Shorts',
+      'Text animations',
+      '1 revision',
     ],
     popular: false,
   },
   {
-    name: 'Premium Video',
-    price: '$60',
-    description: 'High quality lyrical videos with more features and better animations',
+    name: 'Full Lyric Video',
+    price: '$100',
+    description: 'Your whole song, with smooth lyric animations.',
     features: [
-      '4K Video',
-      '4K rendered video',
-      'Text Animations',
-      'Smooth and better text animations',
-      'Images/Video backgrounds',
-      'Customisable video backgrounds',
+      '4K video',
+      'Smooth text animations',
+      'Custom image or video backgrounds',
+      '1 revision',
+      'Usually ready in 48-72 hours',
     ],
     popular: false,
+  },
+  {
+    name: 'Bundle',
+    price: '$150',
+    description: 'Everything you need for release week.',
+    features: [
+      'Full lyric video',
+      '2 short clips',
+      '4K, 1 revision each',
+    ],
+    popular: true,
   },
   {
     name: 'Animated Music Video',
-    price: '$150',
-    description: 'High quality lyrical videos with more features and better animations',
+    price: '$200',
+    description: "A fully animated video that brings your song's story to life.",
     features: [
-      'Animated Music Video',
-      '4K rendered video',
-      'Text Animations',
-      'Smooth and better text animations',
-      'Images/Video backgrounds',
-      'Customisable video backgrounds',
+      '4K animation',
+      'Custom backgrounds',
+      '1 revision',
+      'Delivery time confirmed per project',
     ],
-    popular: true,
+    popular: false,
   },
 ];
 
@@ -115,7 +121,7 @@ export const PricingSection = () => {
         </motion.div>
 
         {/* Pricing Cards */}
-        <div className="grid md:grid-cols-3 gap-6 max-w-6xl mx-auto perspective-1000">
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-7xl mx-auto perspective-1000">
           {pricingPlans.map((plan, index) => (
             <motion.div
               key={plan.name}
